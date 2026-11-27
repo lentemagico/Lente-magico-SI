@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#EEF1F6"
+              android:orientation="vertical">
+
+    <!-- Barra azul -->
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="#0D6EFD"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+        <TextView
+                android:id="@+id/btnVolver"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:text="←  Volver"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="Lente Mágico"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="1dp">
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Registrar consulta"
+                        android:textColor="#111827"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Registra una nueva valoración para un paciente."
+                        android:textColor="#6B7280"
+                        android:textSize="13sp" />
+
+                <!-- Error / éxito -->
+                <TextView
+                        android:id="@+id/tvMensaje"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="#F8D7DA"
+                        android:padding="10dp"
+                        android:textColor="#842029"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+
+                <!-- ===== Información de atención ===== -->
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Información de atención"
+                        android:textColor="#0D6EFD"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Cita agendada"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <Spinner
+                        android:id="@+id/spAgenda"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Paciente *"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <Spinner
+                        android:id="@+id/spPaciente"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Optómetra responsable"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etOptometra"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Historia clínica"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etHistoria"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Fecha y hora de la consulta"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etFechaHora"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textSize="14sp" />
+
+                <!-- ===== Datos de la consulta ===== -->
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="Datos de la consulta"
+                        android:textColor="#0D6EFD"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Motivo * (máx. 40 caracteres)"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etMotivo"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Ej: Control anual"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Diagnóstico"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <Spinner
+                        android:id="@+id/spDiagnostico"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Resultado del examen"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etResultado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:hint="Describe el resultado del examen..."
+                        android:inputType="textMultiLine"
+                        android:maxLength="1000"
+                        android:minLines="3"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Recomendaciones"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etRecomendaciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:hint="Ej: Uso permanente, control en seis meses..."
+                        android:inputType="textMultiLine"
+                        android:maxLength="1000"
+                        android:minLines="3"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Evolución"
+                        android:textColor="#374151"
+                        android:textSize="13sp" />
+
+                <EditText
+                        android:id="@+id/etEvolucion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:hint="Ej: Mejoría con el uso de lentes, sin molestias..."
+                        android:inputType="textMultiLine"
+                        android:maxLength="1000"
+                        android:minLines="3"
+                        android:textSize="14sp" />
+
+                <!-- ===== Botones ===== -->
+                <Button
+                        android:id="@+id/btnGuardar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:backgroundTint="#198754"
+                        android:text="Guardar consulta"
+                        android:textColor="#FFFFFF" />
+
+                <Button
+                        android:id="@+id/btnCancelar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:backgroundTint="#6C757D"
+                        android:text="Cancelar"
+                        android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </ScrollView>
+
+    <!-- Footer -->
+    <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0D6EFD"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="© 2026 Lente Mágico. Todos los derechos reservados."
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+</LinearLayout>

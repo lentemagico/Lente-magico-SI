@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:text="Tipo de documento *" android:textSize="12sp" />
+        <Spinner android:id="@+id/sp_id_tipo_documento"
+                 android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <EditText android:id="@+id/et_numero_documento" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Número de documento *"
+                  android:inputType="number" />
+        <EditText android:id="@+id/et_primer_nombre" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Primer nombre *"
+                  android:inputType="textPersonName|textCapWords" />
+        <EditText android:id="@+id/et_segundo_nombre" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Segundo nombre"
+                  android:inputType="textPersonName|textCapWords" />
+        <EditText android:id="@+id/et_primer_apellido" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Primer apellido *"
+                  android:inputType="textPersonName|textCapWords" />
+        <EditText android:id="@+id/et_segundo_apellido" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Segundo apellido"
+                  android:inputType="textPersonName|textCapWords" />
+        <EditText android:id="@+id/et_fecha_nacimiento" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Fecha de nacimiento * (tocar)"
+                  android:focusable="false" android:inputType="none" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp" android:text="Género" android:textSize="12sp" />
+        <Spinner android:id="@+id/sp_genero"
+                 android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <EditText android:id="@+id/et_telefono" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Teléfono"
+                  android:inputType="phone" />
+        <EditText android:id="@+id/et_correo" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Correo *"
+                  android:inputType="textEmailAddress" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp" android:text="Autorización *" android:textSize="12sp" />
+        <Spinner android:id="@+id/sp_id_autorizacion"
+                 android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <EditText android:id="@+id/et_contrasenia" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:hint="Contraseña *"
+                  android:inputType="textPassword" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp" android:text="Idioma" android:textSize="12sp" />
+        <Spinner android:id="@+id/sp_clave_idioma"
+                 android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp" android:text="Estado" android:textSize="12sp" />
+        <Spinner android:id="@+id/sp_activar_usuario"
+                 android:layout_width="match_parent" android:layout_height="48dp" />
+    </LinearLayout>
+</ScrollView>
