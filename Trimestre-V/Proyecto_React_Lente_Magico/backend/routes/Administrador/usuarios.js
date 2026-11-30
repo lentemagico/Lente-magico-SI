@@ -4,6 +4,22 @@ import pool from "../../db.js";
 
 const router = Router();
 
+async function logError(error, accion) {
+  const controlado = ["ER_DUP_ENTRY", "ER_ROW_IS_REFERENCED_2"].includes(error.code);
+  try {
+    await pool.query(
+      `INSERT INTO Log_errores (id_usuario, nivel, nombre_usuario, mensaje, fecha)
+       VALUES (NULL, ?, 'Sistema', ?, NOW())`,
+      [
+        controlado ? "ERROR" : "ERROR_CRITICO",
+        `No se pudo ${accion}: ${error.message}`.slice(0, 1000),
+      ]
+    );
+  } catch (e) {
+    console.error("No se pudo escribir en Log_errores:", e.message);
+  }
+}
+
 // GET /api/administrador/usuarios
 // Trae todos los usuarios con sus datos personales y su rol asignado
 // responde a peticiones GET desde la raiz '/' F asicronna recibe la peticion req y la res-puesta
@@ -180,8 +196,9 @@ router.post("/", async (req, res) => {
       id: idUsuario,
       id_datos_personales: idDatosPersonales,
     });
-  } catch (error) {
+    } catch (error) {
     if (connection) await connection.rollback();
+    await logError(error, "crear el usuario");          // <-- AGREGA ESTA LÍNEA
     console.error("Error al crear usuario:", error);
 
     if (error.code === "ER_DUP_ENTRY") {
@@ -287,6 +304,7 @@ router.put("/:id", async (req, res) => {
   } catch (error) {
     if (connection) await connection.rollback();
 
+    await logError(error, "actualizar el usuario");
     res.status(error.code === "ER_DUP_ENTRY" ? 409 : 500).json({
       mensaje: "Error al actualizar usuario",
       detalle: error.message,
@@ -351,6 +369,7 @@ router.delete("/:id", async (req, res) => {
   } catch (error) {
     if (connection) await connection.rollback();
 
+    await logError(error, "eliminar el usuario");
     console.error("Error al eliminar usuario:", error);
 
     res.status(500).json({

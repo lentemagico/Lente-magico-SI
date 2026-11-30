@@ -3,6 +3,52 @@ import pool from "../../db.js"; //El pool de conexiones a la base de datos
 
 const router = express.Router();
 
+// AGREGADO: ruta para listar consultas (corrige el error de c.id_cliente). Si ya tienes una ruta GET equivalente en otro archivo, borra esta y corrige alli el SELECT.
+// Lista las consultas medicas. Opcionalmente se filtra por cliente: GET /consultas?id_cliente=1
+// Consulta ya NO tiene id_cliente: se obtiene a traves de Historia_clinica
+router.get("/consultas", async (req, res) => {
+  try {
+    const { id_cliente } = req.query;
+
+    let sql = `
+      SELECT
+        c.id_consulta,
+        h.id_cliente,
+        c.id_historia,
+        c.id_agenda,
+        c.id_usuario,
+        c.fecha_hora,
+        c.motivo,
+        c.resultado_examen,
+        c.diagnostico,
+        c.recomendaciones,
+        c.evolucion
+      FROM Consulta c
+      INNER JOIN Historia_clinica h ON h.id_historia = c.id_historia
+    `;
+
+    const parametros = [];
+
+    // El filtro por cliente se hace sobre la historia clinica, no sobre Consulta
+    if (id_cliente) {
+      sql += ` WHERE h.id_cliente = ?`;
+      parametros.push(id_cliente);
+    }
+
+    sql += ` ORDER BY c.fecha_hora DESC`;
+
+    const [consultas] = await pool.query(sql, parametros);
+
+    res.json(consultas);
+  } catch (error) {
+    console.error("Error al listar consultas:", error);
+
+    res.status(500).json({
+      error: "Error al obtener las consultas.",
+    });
+  }
+});
+
 // Registra una consulta medica, creando la historia clinica si el cliente no tiene una
 // y asociandola a una cita de la agenda (la existente o una nueva si se atiende sin cita)
 router.post("/consulta", async (req, res) => {
@@ -30,10 +76,24 @@ router.post("/consulta", async (req, res) => {
       });
     }
 
+    // AGREGADO: Consulta.motivo y Agenda_consulta.motivo son VARCHAR(60)
+    if (String(motivo).length > 60) {
+      return res.status(400).json({
+        error: "El motivo no puede superar los 60 caracteres.",
+      });
+    }
+
+    // AGREGADO: Consulta.resultado_examen es VARCHAR(100)
+    if (resultado_examen && String(resultado_examen).length > 100) {
+      return res.status(400).json({
+        error: "El resultado del examen no puede superar los 100 caracteres.",
+      });
+    }
+
     // Se inicia la transaccion: si algo falla mas adelante, se puede revertir todo
     await conexion.beginTransaction();
 
-    // 1. Buscamos si el cliente YA tiene una historia clínica (id_cliente es UNIQUE)
+    // 1. Buscamos si el cliente YA tiene una historia clinica (id_cliente es UNIQUE)
     const [historiasExistentes] = await conexion.query(
       `SELECT id_historia FROM Historia_clinica WHERE id_cliente = ?`,
       [id_cliente]
@@ -61,9 +121,11 @@ router.post("/consulta", async (req, res) => {
 
     if (id_agenda) {
       // Viene de una cita agendada por caja: se valida que sea de este cliente y siga pendiente
+      // AGREGADO: FOR UPDATE bloquea la fila para que dos peticiones no atiendan la misma cita a la vez
       const [agendas] = await conexion.query(
         `SELECT id_agenda, estado FROM Agenda_consulta
-         WHERE id_agenda = ? AND id_cliente = ?`,
+         WHERE id_agenda = ? AND id_cliente = ?
+         FOR UPDATE`,
         [id_agenda, id_cliente]
       );
 
@@ -140,7 +202,13 @@ router.post("/consulta", async (req, res) => {
     });
   } catch (error) {
     // Si algo fallo en cualquier punto, se deshace todo lo insertado (historia, cita y/o consulta)
-    await conexion.rollback();
+    // AGREGADO: Se protege el rollback para que no oculte el error original
+    try {
+      await conexion.rollback();
+    } catch (errorRollback) {
+      console.error("Error al hacer rollback:", errorRollback);
+    }
+
     console.error("Error al registrar consulta:", error);
 
     res.status(500).json({

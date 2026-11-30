@@ -56,8 +56,9 @@ function LogErrores() {
 
   // Devuelve la clase de Bootstrap para el badge según el nivel de severidad del error
   function colorBadge(nivel) {
-    if (nivel === "Crítico") return "badge text-bg-danger";
-    if (nivel === "Advertencia") return "badge text-bg-warning";
+    if (nivel === "ERROR_CRITICO") return "badge text-bg-danger";
+    if (nivel === "ERROR") return "badge text-bg-warning";
+    if (nivel === "INFORMATIVO") return "badge text-bg-info";
     return "badge text-bg-secondary";
   }
 
@@ -108,9 +109,9 @@ function LogErrores() {
             onChange={(e) => setFiltroNivel(e.target.value)}
           >
             <option value="Todos">Todos los niveles</option>
-            <option value="Crítico">Crítico</option>
-            <option value="Advertencia">Advertencia</option>
-            <option value="Info">Info</option>
+            <option value="ERROR_CRITICO">ERROR_CRITICO</option>
+            <option value="ERROR">ERROR</option>
+            <option value="INFORMATIVO">INFORMATIVO</option>
           </select>
         </div>
       </div>
@@ -137,7 +138,7 @@ function LogErrores() {
                     <td>
                       {/* Badge de color según el nivel de severidad */}
                       <span className={colorBadge(e.nivel)}>
-                        {e.nivel || "Info"}
+                        {e.nivel || "INFORMATIVO"}
                       </span>
                     </td>
                     <td>{e.nombre_usuario || "Sistema"}</td>

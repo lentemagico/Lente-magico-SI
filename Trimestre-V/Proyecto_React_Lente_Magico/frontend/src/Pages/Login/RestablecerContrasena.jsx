@@ -97,7 +97,7 @@ function RestablecerContrasena() {
                   className="form-control"
                   value={nuevaContrasena}
                   onChange={(e) => setNuevaContrasena(e.target.value)}
-                  minLength={8}
+                  minLength={6}
                   required
                 />
               </div>

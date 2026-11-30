@@ -93,10 +93,10 @@ router.post("/cambiar-contrasena", async (req, res) => {
         .json({ error: "Todos los campos son obligatorios." });
     }
 
-    if (nuevaContrasena.length < 8) {
+    if (nuevaContrasena.length < 6) {
       return res
         .status(400)
-        .json({ error: "La contraseña debe tener mínimo 8 caracteres." });
+        .json({ error: "La contraseña debe tener mínimo 6 caracteres." });
     }
 
     const [usuarios] = await pool.query(
@@ -132,8 +132,13 @@ router.post("/cambiar-contrasena", async (req, res) => {
       return res.status(400).json(errorGenerico);
     }
 
+    
+
     // Contraseña con hash y código invalidado
-    const contraseniaHash = await bcrypt.hash(nuevaContrasena, 10);
+     const contraseniaHash = (await bcrypt.hash(nuevaContrasena, 10)).replace(
+      /^\$2b\$/,
+      "$2y$",
+    ); 
     await pool.query(
       `UPDATE Usuario
        SET contrasenia = ?, llave_reinicio = NULL, hora_reinicio = NULL
