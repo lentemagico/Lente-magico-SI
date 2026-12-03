@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="16dp"
+              android:background="#F5F7FA">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pago con Tarjeta de Crédito"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginBottom="8dp"/>
+
+    <TextView
+            android:id="@+id/tvVentaInfoCredito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="12dp"/>
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Número de cuotas:"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"/>
+
+    <Spinner
+            android:id="@+id/spCuotasCredito"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"/>
+
+    <CheckBox
+            android:id="@+id/cbFacturaCredito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Generar factura"
+            android:checked="true"
+            android:layout_marginBottom="16dp"/>
+
+    <Button
+            android:id="@+id/btnConfirmarCredito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CONFIRMAR COBRO CON TARJETA DE CRÉDITO"
+            android:backgroundTint="#0288D1"
+            android:textColor="#FFFFFF"/>
+</LinearLayout>

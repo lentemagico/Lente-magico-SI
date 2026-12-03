@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F5F7FA">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Plataformas de Pago"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1A237E"
+                android:layout_marginBottom="8dp"/>
+
+        <TextView
+                android:id="@+id/tvVentaInfoPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:padding="12dp"
+                android:background="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Spinner
+                android:id="@+id/spPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="12dp"/>
+
+        <EditText
+                android:id="@+id/etOtraPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nombre de plataforma (si elegiste Otros)"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp"/>
+
+        <EditText
+                android:id="@+id/etNumeroReferencia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Número o referencia del pago"
+                android:layout_marginBottom="12dp"/>
+
+        <EditText
+                android:id="@+id/etValorPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Valor pagado ($)"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="12dp"/>
+
+        <CheckBox
+                android:id="@+id/cbFacturaPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Generar factura"
+                android:checked="true"
+                android:layout_marginBottom="16dp"/>
+
+        <Button
+                android:id="@+id/btnConfirmarPlataforma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CONFIRMAR PAGO"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"/>
+    </LinearLayout>
+</ScrollView>

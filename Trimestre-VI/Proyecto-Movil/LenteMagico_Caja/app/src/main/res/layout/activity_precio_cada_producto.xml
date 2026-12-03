@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="16dp"
+              android:background="#F5F7FA">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Detalle y Precio por Producto"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginBottom="16dp"/>
+
+    <TextView
+            android:id="@+id/tvDetalleProducto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+    <TextView
+            android:id="@+id/tvPrecioUnitario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+    <EditText
+            android:id="@+id/etDescuento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Descuento ($)"
+            android:inputType="numberDecimal"
+            android:text="0"
+            android:layout_marginBottom="12dp"/>
+
+    <TextView
+            android:id="@+id/tvSubtotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32"
+            android:layout_marginBottom="20dp"/>
+
+    <Button
+            android:id="@+id/btnIrConfirmarVenta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CONTINUAR A CONFIRMAR VENTA"
+            android:backgroundTint="#1A237E"
+            android:textColor="#FFFFFF"/>
+</LinearLayout>

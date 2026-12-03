@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="16dp"
+              android:background="#F5F7FA">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cantidad de Productos Vendidos"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginBottom="10dp"/>
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+        <EditText
+                android:id="@+id/etBuscarProdVendido"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Buscar producto..."
+                android:inputType="text"/>
+
+        <Button
+                android:id="@+id/btnBuscarProdVendido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Buscar"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <Button
+            android:id="@+id/btnNuevoProdVendido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="+ NUEVO PRODUCTO VENDIDO"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+    <TextView
+            android:id="@+id/tvTotalVendidosGlobal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total de Productos Vendidos: 0"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#2E7D32"
+            android:padding="10dp"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+    <ListView
+            android:id="@+id/lvCantidadProductos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="#CFD8DC"
+            android:dividerHeight="1dp"/>
+</LinearLayout>

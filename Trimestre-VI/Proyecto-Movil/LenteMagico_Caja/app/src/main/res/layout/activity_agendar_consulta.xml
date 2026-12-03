@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="16dp"
+              android:background="#C5E3F4">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gestión de Consultas"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#176B9A"
+            android:layout_marginBottom="12dp"/>
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+        <EditText
+                android:id="@+id/etBuscarConsulta"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:hint="Buscar documento, paciente o motivo..."
+                android:inputType="text"/>
+
+        <Button
+                android:id="@+id/btnBuscarConsulta"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:text="Buscar"/>
+    </LinearLayout>
+
+    <Button
+            android:id="@+id/btnNuevaConsulta"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="+ Nueva Consulta"
+            android:layout_marginBottom="12dp"/>
+
+    <ProgressBar
+            android:id="@+id/pbConsultas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+    <TextView
+            android:id="@+id/tvSinConsultas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No se encontraron consultas."
+            android:gravity="center"
+            android:padding="16dp"
+            android:visibility="gone"/>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+        <LinearLayout
+                android:id="@+id/contenedorConsultas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+    </ScrollView>
+
+</LinearLayout>

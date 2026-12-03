@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">LenteMagico_Caja</string>
+    <string name="titulo_app">Lente Mágico Caja</string>
+    <string name="subtitulo_login">Iniciar sesión Caja</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="btn_ingresar">INGRESAR</string>
+
+    <string name="menu_titulo_seccion">Módulos de Caja</string>
+    <string name="btn_modulo_clientes">Clientes y Consultas</string>
+    <string name="btn_modulo_ventas">Nueva Venta y Servicios</string>
+    <string name="btn_modulo_pagos">Formas de Pago</string>
+    <string name="btn_modulo_reportes">Reportes y Ventas</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+</resources>

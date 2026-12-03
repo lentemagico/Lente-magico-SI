@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:padding="16dp"
+              android:background="#F5F7FA">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nueva Venta y/o Servicio"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginBottom="12dp"/>
+
+    <EditText
+            android:id="@+id/etClienteId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ID del Cliente"
+            android:inputType="number"
+            android:layout_marginBottom="12dp"/>
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Selecciona si es Producto o Consulta:"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"/>
+
+    <Spinner
+            android:id="@+id/spTipoItem"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"/>
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Selecciona el ítem:"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"/>
+
+    <Spinner
+            android:id="@+id/spProductosServicios"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"/>
+
+    <EditText
+            android:id="@+id/etCantidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cantidad"
+            android:inputType="number"
+            android:text="1"
+            android:layout_marginBottom="16dp"/>
+
+    <Button
+            android:id="@+id/btnContinuarPrecios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CALCULAR PRECIOS"
+            android:backgroundTint="#1A237E"
+            android:textColor="#FFFFFF"/>
+</LinearLayout>

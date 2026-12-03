@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.example.lentemagico_caja">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+            android:allowBackup="true"
+            android:icon="@android:drawable/sym_def_app_icon"
+            android:label="Lente Mágico Caja"
+            android:networkSecurityConfig="@xml/network_security_config"
+            android:roundIcon="@android:drawable/sym_def_app_icon"
+            android:supportsRtl="true"
+            android:theme="@style/Theme.LenteMagico_Caja"
+            android:usesCleartextTraffic="true">
+
+        <activity
+                android:name=".LoginActivity.LoginActivityC"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".MenuActivity" android:exported="false" />
+        <activity android:name=".ClientesActivity" android:exported="false" />
+        <activity android:name=".RegistrarClienteActivity" android:exported="false" />
+        <activity android:name=".AgendarConsultaActivity" android:exported="false" />
+        <activity android:name=".RegistrarServicioActivity" android:exported="false" />
+        <activity android:name=".PrecioCadaProductoActivity" android:exported="false" />
+        <activity android:name=".ConfirmarVentaActivity" android:exported="false" />
+        <activity android:name=".FormasPagoActivity" android:exported="false" />
+        <activity android:name=".EfectivoActivity" android:exported="false" />
+        <activity android:name=".PlataformasActivity" android:exported="false" />
+        <activity android:name=".TarjetaCreditoActivity" android:exported="false" />
+        <activity android:name=".TarjetaDebitoActivity" android:exported="false" />
+        <activity android:name=".CantidadProductosVendidosActivity" android:exported="false" />
+        <activity android:name=".ConfirmacionBancoActivity" android:exported="false" />
+        <activity android:name=".VisualizarProductoVendidoActivity" android:exported="false" />
+        <activity android:name=".VisualizarVentaActivity" android:exported="false" />
+
+    </application>
+</manifest>

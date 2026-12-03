@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F5F7FA">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Confirmar Venta"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1A237E"
+                android:layout_marginBottom="12dp"/>
+
+        <TextView
+                android:id="@+id/tvUsuarioSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cajero: Verificando sesión..."
+                android:textSize="14sp"
+                android:textColor="#37474F"
+                android:layout_marginBottom="8dp"/>
+
+        <EditText
+                android:id="@+id/etClienteIdConfirmar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ID del Cliente *"
+                android:inputType="number"
+                android:layout_marginBottom="12dp"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Buscar y agregar productos:"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+            <EditText
+                    android:id="@+id/etBuscarProductoVenta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Nombre o código..."
+                    android:inputType="text"/>
+
+            <Button
+                    android:id="@+id/btnBuscarProductoVenta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BUSCAR"
+                    android:backgroundTint="#0277BD"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <Spinner
+                android:id="@+id/spResultadosProductos"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"/>
+
+        <Button
+                android:id="@+id/btnAgregarAlCarrito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="+ AGREGAR AL CARRITO"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="16dp"/>
+
+        <TextView
+                android:id="@+id/tvResumenVenta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Forma de pago:"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+
+        <Spinner
+                android:id="@+id/spFormaPago"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="20dp"/>
+
+        <Button
+                android:id="@+id/btnFinalizarVenta"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="CONFIRMAR VENTA Y CONTINUAR AL PAGO"
+                android:backgroundTint="#2E7D32"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F5F7FA">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lente Mágico - Caja"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#1A237E"
+                android:layout_marginBottom="4dp"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Selecciona un módulo"
+                android:textColor="#607D8B"
+                android:layout_marginBottom="20dp"/>
+
+        <Button
+                android:id="@+id/btnModuloClientes"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="CONSULTAR / REGISTRAR CLIENTES"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnModuloConsultas"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="AGENDAR CONSULTA"
+                android:backgroundTint="#0277BD"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnModuloVentas"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="NUEVA VENTA Y/O SERVICIO"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnFormasPago"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="FORMAS DE PAGO"
+                android:backgroundTint="#0277BD"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnReportesVentas"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="HISTORIAL DE VENTAS"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnProductosVendidos"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="PRODUCTOS VENDIDOS"
+                android:backgroundTint="#0277BD"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+        <Button
+                android:id="@+id/btnCantidadVendidos"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="CANTIDAD DE PRODUCTOS VENDIDOS"
+                android:backgroundTint="#1A237E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="20dp"/>
+
+        <Button
+                android:id="@+id/btnCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="CERRAR SESIÓN"
+                android:backgroundTint="#C62828"
+                android:textColor="#FFFFFF"/>
+    </LinearLayout>
+</ScrollView>
