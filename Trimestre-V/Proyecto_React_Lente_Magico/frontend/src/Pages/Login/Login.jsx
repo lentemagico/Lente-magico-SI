@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import imagen from "../../assets/Img/Logo.png";
 import "../../Styles/Login.css";
+import { rutaPorRol } from "../../auth/roles";   // NUEVO
 
 // Endpoint base de la API
 const API_URL = "http://localhost:5000/api";
@@ -17,7 +18,7 @@ function Login() {
   const navigate = useNavigate();
 
   // Maneja el envío del formulario de login: llama a la API,
-  // guarda el usuario logueado en localStorage y redirige al inicio
+  // guarda el usuario logueado en localStorage y redirige al módulo de su rol
   const manejarIngresar = async (e) => {
     e.preventDefault();
     setErrorMsg("");
@@ -60,10 +61,11 @@ function Login() {
         })
       );
 
-      // Mensaje de bienvenida y redirección al inicio tras el login exitoso
+      // Mensaje de bienvenida
       alert(`¡Bienvenido al sistema, ${usuario.rol}!`);
 
-      navigate("/");
+      // NUEVO: redirige al módulo que le corresponde a su rol
+      navigate(rutaPorRol(usuario.rol), { replace: true });
     } catch (error) {
       // Si algo falla (credenciales inválidas o error de red), se muestra el mensaje
       console.error("Error en el login:", error);
@@ -82,7 +84,7 @@ function Login() {
           Lente Mágico
         </h2>
 
-        <p className="text-center text-muted mb-4">Módulo Administrador</p>
+        <p className="text-center text-muted mb-4">Bienvenido, inicia sesión para continuar</p>
 
         <div className="card shadow border-0">
           <div className="card-body p-4">
@@ -105,7 +107,7 @@ function Login() {
                 <input
                   type="email"
                   className="form-control"
-                  placeholder="admin@mail.com"
+                  placeholder="Ingrese su correo electrónico"
                   value={correo}
                   onChange={(e) => setCorreo(e.target.value)}
                   required
@@ -120,7 +122,7 @@ function Login() {
                 <input
                   type="password"
                   className="form-control"
-                  placeholder="****"
+                  placeholder="Ingrese su contraseña"
                   value={contrasena}
                   onChange={(e) => setContrasena(e.target.value)}
                   required
