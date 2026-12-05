@@ -54,20 +54,48 @@ import Categorias from "./Pages/Compra-bodega/Categorias.jsx";
 import RegistroCompras from "./Pages/Compra-bodega/Registrocompras.jsx";
 import ConsultarProducto from "./Pages/Compra-bodega/ConsultarProducto.jsx";
 
+// NUEVO: control de acceso por rol
+import { leerUsuario, modulosDe, puedeVer, rutaPorRol } from "./auth/roles";
 
-function verificarSesion(elemento) {
+// 1) Si no hay usuario logueado (localStorage), redirige al login.
+// 2) NUEVO: si la ruta pertenece a un módulo ("administrador", "optometra",
+//    "caja", "compras" o "bodega") y el rol del usuario no lo tiene,
+//    lo manda a su inicio en vez de mostrar la página.
+function verificarSesion(elemento, modulo) {
   const usuarioLogueado = localStorage.getItem("usuario_logueado");
 
   if (!usuarioLogueado) {
     return <Navigate to="/login" replace />;
   }
-  
+
+  if (modulo && !puedeVer(modulo)) {
+    return <Navigate to={rutaPorRol(leerUsuario()?.rol)} replace />;
+  }
+
   return elemento;
+}
+
+// NUEVO: pantalla de inicio "/". Todos los roles ven el dashboard, que se adapta
+// a su módulo. Si el rol no tiene ningún módulo, va a "sin acceso".
+function Inicio() {
+  const usuario = leerUsuario();
+  if (modulosDe(usuario?.rol).size === 0) return <Navigate to="/sin-acceso" replace />;
+  return <DeshboardAdmin />;
+}
+
+// NUEVO: para roles sin ningún módulo asignado
+function SinAcceso() {
+  return (
+    <div className="container mt-5 text-center">
+      <h4>Tu rol no tiene módulos disponibles.</h4>
+      <p className="text-muted">Pide al administrador que te asigne una autorización.</p>
+    </div>
+  );
 }
 
 function AppRoutes() {
   const location = useLocation();
-  const paginasSinNav = ["/login", "/recuperar"];
+  const paginasSinNav = ["/login", "/recuperar" , "/restablecer"];
 
   const ocultarNav = paginasSinNav.includes(location.pathname);
 
@@ -75,53 +103,59 @@ function AppRoutes() {
   const [navAbierto, setNavAbierto] = useState(true);
 
   return (
-   
+
     <div className={`app ${!ocultarNav && navAbierto ? "con-nav" : ""}`}>
 
       {!ocultarNav && <Nav abierto={navAbierto} setAbierto={setNavAbierto} />}
 
-     
+
       {!ocultarNav && <BuscadorGlobal />}
 
-   
+
       <main className="contenido" style={{ paddingTop: ocultarNav ? undefined : "64px" }}>
         <Routes>
-          <Route path="/" element={verificarSesion(<DeshboardAdmin />)} />
-          <Route path="/usuarios" element={verificarSesion(<Usuarios />)} />
-          <Route path="/autorizaciones" element={verificarSesion(<Autorizaciones />)} />
-          <Route path="/log-errores" element={verificarSesion(<LogErrores />)} />
+          <Route path="/" element={verificarSesion(<Inicio />)} />
+          <Route path="/sin-acceso" element={verificarSesion(<SinAcceso />)} />
+
+          {/* Administrador */}
+          <Route path="/usuarios" element={verificarSesion(<Usuarios />, "administrador")} />
+          <Route path="/autorizaciones" element={verificarSesion(<Autorizaciones />, "administrador")} />
+          <Route path="/log-errores" element={verificarSesion(<LogErrores />, "administrador")} />
+
           <Route path="/login" element={<Login />} />
           <Route path="/recuperar" element={<Recuperar />} />
           <Route path="/restablecer" element={<RestablecerContrasena />} />
-          <Route path="/optometra/historia-clinica" element={verificarSesion(<HistoriaClinica />)} />
-          <Route path="/optometra/agregar-consulta" element={verificarSesion(<AgregarConsulta />)} />
-          <Route path="/optometra/generar-formula" element={verificarSesion(<GenerarFormula />)} />
-          <Route path="/optometra/antecedentes" element={verificarSesion(<Antecedentes />)} />
+
+          {/* Optómetra */}
+          <Route path="/optometra/historia-clinica" element={verificarSesion(<HistoriaClinica />, "optometra")} />
+          <Route path="/optometra/agregar-consulta" element={verificarSesion(<AgregarConsulta />, "optometra")} />
+          <Route path="/optometra/generar-formula" element={verificarSesion(<GenerarFormula />, "optometra")} />
+          <Route path="/optometra/antecedentes" element={verificarSesion(<Antecedentes />, "optometra")} />
 
           {/* caja-venta */}
 
-          <Route path="/caja/consultar-cliente" element={verificarSesion(<ConsultarCliente />)} />
-          <Route path="/caja/registrar-datos-cliente" element={verificarSesion(<RegistrarDatosCliente />)} />
-          <Route path="/caja/agendar-consulta" element={verificarSesion(<AgendarConsulta />)} />
-          <Route path="/caja/registrar-servicio" element={verificarSesion(<RegistrarServicio />)} />
+          <Route path="/caja/consultar-cliente" element={verificarSesion(<ConsultarCliente />, "caja")} />
+          <Route path="/caja/registrar-datos-cliente" element={verificarSesion(<RegistrarDatosCliente />, "caja")} />
+          <Route path="/caja/agendar-consulta" element={verificarSesion(<AgendarConsulta />, "caja")} />
+          <Route path="/caja/registrar-servicio" element={verificarSesion(<RegistrarServicio />, "caja")} />
 
-          <Route path="/caja/confirmar-venta" element={verificarSesion(<ConfirmarVenta />)} />
-          <Route path="/caja/visualizar-venta" element={verificarSesion(<VisualizarVenta />)} />
-          <Route path="/caja/visualizar-producto-vendido" element={verificarSesion(<VisualizarProductoVendido />)} />
-          <Route path="/caja/cantidad-productos-vendidos" element={verificarSesion(<CantidadProductosVendidos />)} />
-          <Route path="/caja/precio-cada-producto" element={verificarSesion(<PrecioCadaProducto />)} />
-          <Route path="/caja/formas-pago" element={verificarSesion(<FormasPago />)} />
-          <Route path="/caja/efectivo" element={verificarSesion(<Efectivo />)} />
-          <Route path="/caja/tarjeta-credito" element={verificarSesion(<TarjetaCredito />)} />
-          <Route path="/caja/tarjeta-debito" element={verificarSesion(<TarjetaDebito />)} />
-          <Route path="/caja/confirmacion-banco" element={verificarSesion(<ConfirmacionBanco />)} />
-          <Route path="/caja/plataformas" element={verificarSesion(<Plataformas />)} />
+          <Route path="/caja/confirmar-venta" element={verificarSesion(<ConfirmarVenta />, "caja")} />
+          <Route path="/caja/visualizar-venta" element={verificarSesion(<VisualizarVenta />, "caja")} />
+          <Route path="/caja/visualizar-producto-vendido" element={verificarSesion(<VisualizarProductoVendido />, "caja")} />
+          <Route path="/caja/cantidad-productos-vendidos" element={verificarSesion(<CantidadProductosVendidos />, "caja")} />
+          <Route path="/caja/precio-cada-producto" element={verificarSesion(<PrecioCadaProducto />, "caja")} />
+          <Route path="/caja/formas-pago" element={verificarSesion(<FormasPago />, "caja")} />
+          <Route path="/caja/efectivo" element={verificarSesion(<Efectivo />, "caja")} />
+          <Route path="/caja/tarjeta-credito" element={verificarSesion(<TarjetaCredito />, "caja")} />
+          <Route path="/caja/tarjeta-debito" element={verificarSesion(<TarjetaDebito />, "caja")} />
+          <Route path="/caja/confirmacion-banco" element={verificarSesion(<ConfirmacionBanco />, "caja")} />
+          <Route path="/caja/plataformas" element={verificarSesion(<Plataformas />, "caja")} />
 
           {/* Compra-bodega */}
-          <Route path="/consultar-proveedores" element={verificarSesion(<ConsultarProveedores />)} />
-          <Route path="/categorias" element={verificarSesion(<Categorias />)} />
-          <Route path="/registro-compras" element={verificarSesion(<RegistroCompras />)} />
-          <Route path="/ConsultarProducto" element={verificarSesion(<ConsultarProducto />)} />
+          <Route path="/consultar-proveedores" element={verificarSesion(<ConsultarProveedores />, "compras")} />
+          <Route path="/categorias" element={verificarSesion(<Categorias />, "compras")} />
+          <Route path="/registro-compras" element={verificarSesion(<RegistroCompras />, "compras")} />
+          <Route path="/ConsultarProducto" element={verificarSesion(<ConsultarProducto />, "bodega")} />
         </Routes>
       </main>
 
