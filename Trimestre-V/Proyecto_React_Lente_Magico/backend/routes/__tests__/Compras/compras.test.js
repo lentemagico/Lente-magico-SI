@@ -305,6 +305,44 @@ describe('Pruebas de Caja Blanca - Compras', () => {
             expect(llamadasCon('INSERT INTO Compra')[0][1][3]).toBe('Pendiente');
         });
 
+        // --- Ramas adicionales (valores por defecto || '' y || 0) ---
+        test('línea sin nombre, cantidad ni costo debe usar valores por defecto (\'\' y 0)', async () => {
+            encolar(
+                [[{ id_proveedor: 7 }]],
+                [{ insertId: 10 }],
+                [[{ id_categoria: 1 }]],
+                [[]],                                            // producto no existe
+                [{ insertId: 20 }],                              // INSERT Producto
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).post('/compras').send({ ...body, detalle: [{}] });
+
+            expect(res.statusCode).toBe(201);
+
+            const params = llamadasCon('INSERT INTO Producto')[0][1];
+            expect(params[2]).toBe('');                          // nombre vacío
+            expect(params[4]).toBe(0);                           // precio_venta = costo 0
+            expect(params[6]).toBe(0);                           // stock_actual = cantidad 0
+            expect(llamadasCon('INSERT INTO Detalle_compra')[0][1]).toEqual([10, 20, 0, 0]);
+        });
+
+        test('producto existente con stock_actual nulo debe tomarlo como 0 al sumar', async () => {
+            encolar(
+                [[{ id_proveedor: 7 }]],
+                [{ insertId: 10 }],
+                [[{ id_categoria: 1 }]],
+                [[{ id_producto: 3, stock_actual: null }]],      // stock nulo
+                [{ affectedRows: 1 }],                           // UPDATE stock
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).post('/compras').send(body);
+
+            expect(res.statusCode).toBe(201);
+            expect(llamadasCon('UPDATE Producto SET stock_actual')[0][1]).toEqual([10, 3]); // 0 + 10
+        });
+
         // Errores
         test('debe retornar 400 si Producto.id_categoria no permite NULL (ER_BAD_NULL_ERROR)', async () => {
             const errorNull = Object.assign(new Error('Column cannot be null'), { code: 'ER_BAD_NULL_ERROR' });
@@ -516,6 +554,167 @@ describe('Pruebas de Caja Blanca - Compras', () => {
             expect(res.statusCode).toBe(200);
             expect(llamadasCon('INSERT INTO Detalle_compra')).toHaveLength(0);
             expect(connection.commit).toHaveBeenCalledTimes(1);
+        });
+
+        // --- Ramas adicionales ---
+        test('sin estado debe guardar la compra como Pendiente', async () => {
+            const { estado, ...sinEstado } = body;
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],                           // UPDATE Compra
+                [[]],                                            // sin detalle anterior
+                [{ affectedRows: 1 }],
+                [[{ id_producto: 3, stock_actual: 6 }]],         // producto existe
+                [{ affectedRows: 1 }],                           // UPDATE stock
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send(sinEstado);
+
+            expect(res.statusCode).toBe(200);
+            expect(res.body.estado).toBe('Pendiente');
+            expect(llamadasCon('UPDATE Compra')[0][1][3]).toBe('Pendiente');
+        });
+
+        test('al restaurar, si el producto anterior ya no existe debe omitirlo', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[{ id_producto: 3, cantidad: 4 }]],             // detalle anterior
+                [{ affectedRows: 1 }],
+                [[]],                                            // el producto ya no existe
+                [[{ id_producto: 3, stock_actual: 6 }]],         // nuevo detalle
+                [{ affectedRows: 1 }],                           // UPDATE stock nuevo
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send(body);
+
+            expect(res.statusCode).toBe(200);
+            const updates = llamadasCon('UPDATE Producto SET stock_actual');
+            expect(updates).toHaveLength(1);                     // solo el del nuevo detalle
+            expect(updates[0][1]).toEqual([14, 3]);              // 6 + 8
+        });
+
+        test('al restaurar, stock y cantidad nulos deben tomarse como 0', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[{ id_producto: 3, cantidad: null }]],          // cantidad nula
+                [{ affectedRows: 1 }],
+                [[{ stock_actual: null }]],                      // stock nulo
+                [{ affectedRows: 1 }],                           // UPDATE stock restaurado
+                [[{ id_producto: 3, stock_actual: 6 }]],
+                [{ affectedRows: 1 }],                           // UPDATE stock nuevo
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send(body);
+
+            expect(res.statusCode).toBe(200);
+            const updates = llamadasCon('UPDATE Producto SET stock_actual');
+            expect(updates[0][1]).toEqual([0, 3]);               // 0 - 0
+            expect(updates[1][1]).toEqual([14, 3]);              // 6 + 8
+        });
+
+        test('línea sin cantidad ni costo debe usar 0 por defecto', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[]],
+                [{ affectedRows: 1 }],
+                [[{ id_producto: 3, stock_actual: 6 }]],
+                [{ affectedRows: 1 }],                           // UPDATE stock
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send({
+                ...body,
+                detalle: [{ nombreProducto: 'Montura' }]
+            });
+
+            expect(res.statusCode).toBe(200);
+            expect(llamadasCon('UPDATE Producto SET stock_actual')[0][1]).toEqual([6, 3]); // 6 + 0
+            expect(llamadasCon('INSERT INTO Detalle_compra')[0][1]).toEqual(['1', 3, 0, 0]);
+        });
+
+        test('producto existente con stock_actual nulo debe tomarlo como 0 al sumar', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[]],
+                [{ affectedRows: 1 }],
+                [[{ id_producto: 3, stock_actual: null }]],      // stock nulo
+                [{ affectedRows: 1 }],                           // UPDATE stock
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send(body);
+
+            expect(res.statusCode).toBe(200);
+            expect(llamadasCon('UPDATE Producto SET stock_actual')[0][1]).toEqual([8, 3]); // 0 + 8
+        });
+
+        test('debe crear el producto sin categoría (null) si no hay categorías', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[]],
+                [{ affectedRows: 1 }],
+                [[]],                                            // producto no existe
+                [[]],                                            // no hay categorías
+                [{ insertId: 30 }],                              // INSERT Producto
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send(body);
+
+            expect(res.statusCode).toBe(200);
+            expect(llamadasCon('INSERT INTO Producto')[0][1][0]).toBeNull();
+        });
+
+        test('con producto nuevo y estado Anulada debe crearlo con stock 0', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],
+                [[]],
+                [{ affectedRows: 1 }],
+                [[]],                                            // producto no existe
+                [[{ id_categoria: 2 }]],
+                [{ insertId: 30 }],                              // INSERT Producto
+                [{ affectedRows: 1 }]                            // INSERT Detalle_compra
+            );
+
+            const res = await request(app).put('/compras/1').send({ ...body, estado: 'Anulada' });
+
+            expect(res.statusCode).toBe(200);
+            expect(llamadasCon('INSERT INTO Producto')[0][1][6]).toBe(0);
+        });
+
+        test('línea sin la propiedad nombreProducto debe tomarse como vacía y omitirse', async () => {
+            encolar(
+                [[{ id_compra: 1, estado: 'Pendiente' }]],
+                [[{ id_proveedor: 7 }]],
+                [{ affectedRows: 1 }],                           // UPDATE Compra
+                [[]],                                            // sin detalle anterior
+                [{ affectedRows: 1 }]                            // DELETE detalle
+            );
+
+            const res = await request(app).put('/compras/1').send({
+                ...body,
+                detalle: [{ cantidad: 1, costoUnitario: 1 }]     // sin nombreProducto
+            });
+
+            expect(res.statusCode).toBe(200);
+            expect(llamadasCon('SELECT * FROM Producto')).toHaveLength(0); // se salta la línea
+            expect(llamadasCon('INSERT INTO Detalle_compra')).toHaveLength(0);
         });
 
         // Errores

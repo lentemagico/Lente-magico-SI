@@ -370,7 +370,7 @@ function DeshboardAdmin() {
 
   return (
     <div className="container mt-4 mb-5">
-      <div className="mb-4">
+      <div className="mb-4 text-center">
         <h1 className="fw-bold dashboard-title">
           Bienvenido al Módulo de Administrador
         </h1>
