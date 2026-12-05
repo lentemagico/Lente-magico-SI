@@ -39,6 +39,16 @@ const formularioInicial = {
   estado: "Pendiente", // Por defecto, toda consulta nueva nace en estado "Pendiente"
 };
 
+// CORRECCIÓN DE HORA: el servidor entrega la fecha en UTC (ej. "2026-12-05T01:36:00.000Z").
+// El <input type="datetime-local"> espera la hora LOCAL ("2026-12-04T20:36"), así que
+// aquí se convierte; sin esto el formulario de editar mostraba la hora 5 horas adelantada.
+const aInputLocal = (valor) => {
+  const d = new Date(valor);
+  if (!valor || isNaN(d)) return "";
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16); // AAAA-MM-DDTHH:mm
+};
+
 // Componente funcional principal. Es un "componente de página" que
 // contiene toda la lógica de listar, buscar, crear, editar y eliminar consultas.
 // NUEVO: recibe la prop "modoOptometra" (false por defecto). Con false el
@@ -253,11 +263,9 @@ const AgendarConsulta = ({ modoOptometra = false }) => {
       // NUEVO: el cliente ya está registrado, solo se guarda su id
       id_cliente: consulta.id_cliente ? String(consulta.id_cliente) : "",
       motivo: consulta.motivo || "",
-      // El input type="datetime-local" espera "YYYY-MM-DDTHH:mm",
-      // por eso se recortan los primeros 16 caracteres
-      fecha_hora: consulta.fecha_hora
-        ? String(consulta.fecha_hora).substring(0, 16)
-        : "",
+      // CORRECCIÓN DE HORA: el input type="datetime-local" espera la hora LOCAL
+      // ("YYYY-MM-DDTHH:mm"); la fecha del servidor llega en UTC, por eso se convierte.
+      fecha_hora: aInputLocal(consulta.fecha_hora),
       estado: consulta.estado || "Pendiente",
     });
 
@@ -337,6 +345,8 @@ const AgendarConsulta = ({ modoOptometra = false }) => {
     setError(null); // limpia errores previos
 
     // Se arma el objeto que se enviará al backend, a partir de formData
+    // (fecha_hora se envía tal cual la eligió el usuario, en hora local: no se
+    // convierte con toISOString(), así la cita no se desplaza al guardar)
     const payload = {
       ...formData,
       // NUEVO: convierte el id del cliente (string del <select>) a número entero
